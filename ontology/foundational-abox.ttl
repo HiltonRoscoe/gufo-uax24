@@ -1,0 +1,47 @@
+@prefix uax24: <https://hiltonroscoe.com/ns/gufo/uax24#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax24#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax24#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-Unicode Script Property spine examples"@en ;
+    rdfs:comment "The pinned annex, and T4 citations. T2 records are in ontology/references.ttl. This module declares no domain class."@en .
+
+uax24:annex24 a markup:NormativePublication , markup:HostSpecification ;
+    rdfs:label "UAX #24 revision 41"@en ;
+    rdfs:comment "Unicode Standard Annex #24, Unicode Script Property, revision 41, dated 2026-08-28, the annex of Unicode 18.0.0. This is the pinned edition. The undated latest URL is not this edition."@en .
+
+# T4 citations. No owl:imports of an ontology for these works.
+uax24:unicodeStandard a markup:ReferencedPublication ;
+    rdfs:label "The Unicode Standard, Version 18.0.0"@en ;
+    rdfs:comment "UAX #41 revision 38 lists the undated latest URL and Version 18.0.0. T4: gufo-unicode-core has no ontology, so https://hiltonroscoe.com/ns/gufo/unicode# is not imported."@en .
+
+uax24:uax41 a markup:ReferencedPublication ;
+    rdfs:label "UAX #41 revision 38"@en ;
+    rdfs:comment "Unicode Standard Annex #41, Common References for Unicode Standard Annexes, revision 38, dated 2026-10-01. The pinned annex links tr41-38.html. T4: a catalog key is not a script value, and the ontology is not imported."@en .
+
+uax24:uax44 a markup:ReferencedPublication ;
+    rdfs:label "UAX #44 for Unicode 18.0.0"@en ;
+    rdfs:comment "UAX #41 revision 38 lists the undated latest URL and tr44-38.html. T4: no ontology is imported, and no character-database class is declared here."@en .
+
+uax24:iso15924 a markup:ReferencedPublication ;
+    rdfs:label "ISO 15924:2004"@en ;
+    rdfs:comment "UAX #41 revision 38 names ISO 15924:2004 and the Unicode registry. T4: no ontology of that standard is imported. The annex's code relation is axiomatized in this namespace. The pinned alphabetical list is references/iso15924-codes.html."@en .
+
+uax24:stabilityPolicy a markup:ReferencedPublication ;
+    rdfs:label "Character Encoding Stability Policies"@en ;
+    rdfs:comment "Named for alias stability and loose matching. T4: not imported."@en .
+
+uax24:uts39 a markup:ReferencedPublication ;
+    rdfs:label "UTS #39"@en ;
+    rdfs:comment "UAX #41 revision 38 lists the undated latest URL and Version 18.0 tr39-34.html. Named from the mixed-script spoofing note. T4: not imported."@en .
+
+uax24:uts46 a markup:ReferencedPublication ;
+    rdfs:label "UTS #46"@en ;
+    rdfs:comment "UAX #41 revision 38 lists the undated latest URL and Version 18.0 tr46-36.html. Named from the same mixed-script note. T4: not imported."@en .
+
+uax24:utr36 a markup:ReferencedPublication ;
+    rdfs:label "UTR #36"@en ;
+    rdfs:comment "UAX #41 revision 38 lists the undated latest URL. Named from the spoofing note. T4: not imported."@en .

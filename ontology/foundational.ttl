@@ -1,0 +1,82 @@
+@prefix uax24: <https://hiltonroscoe.com/ns/gufo/uax24#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax24#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Unicode Script Property spine"@en ;
+    rdfs:comment """
+        Phase 1 spine. gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared in this module.
+
+        Reference rows, before any axiom of a construct. The same rows are in
+        docs/clause-map.md.
+
+        gUFO. Import. http://purl.org/nemo/gufo#
+        markup. Import. https://hiltonroscoe.com/ns/gufo/markup#
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in that namespace. markup is the queue edge.
+
+        This annex. Unicode Standard Annex #24, Unicode Script Property,
+        revision 41, 2026-08-28, Unicode 18.0.0.
+        The pin is references/tr24-41.html.
+        The undated latest URL is not the pin.
+        The previous revision, tr24-39, is not the pin.
+        No corrigendum of revision 41 is pinned.
+        uax24:annex24 is markup:NormativePublication and markup:HostSpecification.
+        The rule-set is a subclass of markup:FormalLanguage.
+        No owner axiom of markup:FormalLanguage is false of that class.
+
+        ISO 15924 script codes. The family member is the alphabetical code list
+        at http://www.unicode.org/iso15924/iso15924-codes.html, pinned as
+        references/iso15924-codes.html. UAX #41 revision 38 names the standard
+        as ISO 15924:2004. No ontology of that standard is imported.
+        The annex's own account of four-letter codes, variety codes, and
+        mixed-script codes is in this namespace. The registry rows are not copied.
+
+        The Unicode Standard, Version 18.0.0, together with the undated latest
+        URL, as listed by UAX #41 revision 38. T4. The catalog depends on
+        gufo-unicode-core, and that repository has no ontology.
+        This spine does not import https://hiltonroscoe.com/ns/gufo/unicode#.
+        No character, block, or general-category class is declared here.
+
+        UAX #41 revision 38, 2026-10-01, Unicode 18.0.0. The annex links
+        tr41-38.html. T4. A catalog key is not a script value.
+        This spine does not import https://hiltonroscoe.com/ns/gufo/uax41#.
+
+        UAX #44 for Unicode 18.0.0 (tr44-38.html) and the undated latest URL.
+        T4. gufo-uax44 has no ontology. The character-database rows stay there.
+
+        UTS #10. T2. The UAX #41 revision 38 entry names the undated latest URL
+        and Version 18.0 tr10-55.html. Modeled edition: Version 18.0.0,
+        Revision 55, 2026-08-31, at https://hiltonroscoe.com/ns/gufo/uax10#.
+        The record is ontology/references.ttl. This spine does not import it.
+        A script is not a collation element. Not a subclass. Not alignsWith.
+
+        UTS #18. T2. The UAX #41 revision 38 entry names the undated latest URL.
+        Modeled edition: revision 25, 2025-01-16, at
+        https://hiltonroscoe.com/ns/gufo/uax18#.
+        The record is ontology/references.ttl. This spine does not import it.
+        A script value is not a regular expression. Not a subclass. Not alignsWith.
+
+        UTS #39 (latest URL and tr39-34.html), UTS #46 (latest URL and
+        tr46-36.html), UTR #36 (undated latest URL), and the character-encoding
+        stability policies. T4. No ontology is imported.
+
+        T1 matches nothing. Grove, XDM, the function library, and serialization
+        are not this annex. This spine does not import those IRIs.
+        No markup:alignsWith is stated. The property stays the markup IRI.
+
+        uax24:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+uax24:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

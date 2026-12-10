@@ -1,0 +1,28 @@
+@prefix uax24: <https://hiltonroscoe.com/ns/gufo/uax24#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# Rule D of the scx well-formedness section: an explicit Script value of a
+# code point is a member of that code point's scx set. OWL 2 DL does not
+# state that dependency for an open catalog of explicit values.
+uax24:ExplicitValueInScxShape a sh:NodeShape ;
+    sh:name "explicit script value is in the scx set" ;
+    sh:targetClass uax24:CodePoint ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The explicit Script value of {$this} is not a member of its scx set." ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uax24" ;
+                sh:namespace "https://hiltonroscoe.com/ns/gufo/uax24#"^^<http://www.w3.org/2001/XMLSchema#anyURI>
+            ]
+        ] ;
+        sh:select """
+            SELECT $this ?script
+            WHERE {
+                $this uax24:hasScript ?script .
+                ?script a uax24:ExplicitScriptValue .
+                $this uax24:hasScxSet ?set .
+                FILTER NOT EXISTS { ?set uax24:hasScriptValue ?script }
+            }
+            """
+    ] .
