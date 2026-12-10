@@ -1,0 +1,64 @@
+@prefix uax24: <https://hiltonroscoe.com/ns/gufo/uax24#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax24#clauses> a owl:Ontology ;
+    dc:title "gUFO-Unicode Script Property clause manifest"@en ;
+    rdfs:comment "Leaf clauses of UAX #24 revision 41. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology. Unnumbered acknowledgements, references, and the modifications list are not leaves."@en .
+
+uax24:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ; cov:clauseTitle "Introduction" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-1.1 a cov:Clause ;
+    cov:clauseNumber "1.1" ; cov:clauseTitle "Examples of script classification" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-1.2 a cov:Clause ;
+    cov:clauseNumber "1.2" ; cov:clauseTitle "Script identity and Unicode" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-1.3 a cov:Clause ;
+    cov:clauseNumber "1.3" ; cov:clauseTitle "Scripts and blocks" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-1.4 a cov:Clause ;
+    cov:clauseNumber "1.4" ; cov:clauseTitle "Script classification in text processing" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-1.5 a cov:Clause ;
+    cov:clauseNumber "1.5" ; cov:clauseTitle "Classification of text by Script property" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-1.6 a cov:Clause ;
+    cov:clauseNumber "1.6" ; cov:clauseTitle "Usage not reflected in the Script property" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-2.1 a cov:Clause ;
+    cov:clauseNumber "2.1" ; cov:clauseTitle "Script property values" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-2.2 a cov:Clause ;
+    cov:clauseNumber "2.2" ; cov:clauseTitle "Relation to ISO 15924 codes" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-2.3 a cov:Clause ;
+    cov:clauseNumber "2.3" ; cov:clauseTitle "Initial assignment of Script property values" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-2.4 a cov:Clause ;
+    cov:clauseNumber "2.4" ; cov:clauseTitle "Script designators in character and block names" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-2.5 a cov:Clause ;
+    cov:clauseNumber "2.5" ; cov:clauseTitle "Script property value aliases" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-2.6 a cov:Clause ;
+    cov:clauseNumber "2.6" ; cov:clauseTitle "Script names" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-2.7 a cov:Clause ;
+    cov:clauseNumber "2.7" ; cov:clauseTitle "Script anomalies" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ; cov:clauseTitle "The Script_Extensions property" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-3.1 a cov:Clause ;
+    cov:clauseNumber "3.1" ; cov:clauseTitle "Script_Extensions property values" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-3.2 a cov:Clause ;
+    cov:clauseNumber "3.2" ; cov:clauseTitle "Initial assignment of Script_Extensions property values" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-4.1 a cov:Clause ;
+    cov:clauseNumber "4.1" ; cov:clauseTitle "Scripts.txt" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-4.2 a cov:Clause ;
+    cov:clauseNumber "4.2" ; cov:clauseTitle "ScriptExtensions.txt" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-4.3 a cov:Clause ;
+    cov:clauseNumber "4.3" ; cov:clauseTitle "PropertyValueAliases.txt" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-5.1 a cov:Clause ;
+    cov:clauseNumber "5.1" ; cov:clauseTitle "Handling characters with the Common Script property" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-5.2 a cov:Clause ;
+    cov:clauseNumber "5.2" ; cov:clauseTitle "Handling combining marks" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-5.3 a cov:Clause ;
+    cov:clauseNumber "5.3" ; cov:clauseTitle "Multiple script values" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-5.4 a cov:Clause ;
+    cov:clauseNumber "5.4" ; cov:clauseTitle "Using Script property values in regular expressions" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-5.5 a cov:Clause ;
+    cov:clauseNumber "5.5" ; cov:clauseTitle "Use of the Script property in rendering systems" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-5.6 a cov:Clause ;
+    cov:clauseNumber "5.6" ; cov:clauseTitle "Limitations" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+uax24:Clause-5.7 a cov:Clause ;
+    cov:clauseNumber "5.7" ; cov:clauseTitle "Spoofing" ; cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .

@@ -1,0 +1,30 @@
+@prefix uax24: <https://hiltonroscoe.com/ns/gufo/uax24#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# T2 citation records. This module is not a reasoned spine.
+# It imports the citation vocabulary. The spine does not.
+# Neither target ontology is imported. Neither class is subclassed.
+<https://hiltonroscoe.com/ns/gufo/uax24#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax24#> , <https://hiltonroscoe.com/ns/gufo/citation#> ;
+    dc:title "gUFO-Unicode Script Property citation records"@en ;
+    rdfs:comment "Bookkeeping for cited editions that are not the modeled editions. Not part of the domain T-box."@en .
+
+uax24:citedUts10 a markup:ReferencedPublication ;
+    rdfs:label "UTS #10 as cited by UAX #24"@en ;
+    rdfs:comment "Collation is a purpose for grouping letters by script. The UAX #41 revision 38 entry names both an undated latest URL and the Version 18.0 copy, so the cited edition is not one modeled edition. A script value is not a collation element."@en ;
+    cit:citedEdition "UTS #10 latest URL and Version 18.0 tr10-55.html, as listed by UAX #41 revision 38" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax10#> .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#> cit:modeledEdition "Version 18.0.0, Revision 55, 2026-08-31" .
+
+uax24:citedUts18 a markup:ReferencedPublication ;
+    rdfs:label "UTS #18 as cited by UAX #24"@en ;
+    rdfs:comment "Regular expressions are an implementation use of script values. The UAX #41 revision 38 entry names the undated latest URL. A script value is not a regular expression."@en ;
+    cit:citedEdition "UTS #18 at the undated latest URL, as listed by UAX #41 revision 38" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax18#> .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#> cit:modeledEdition "revision 25, 2025-01-16" .

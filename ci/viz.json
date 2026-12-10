@@ -1,0 +1,7 @@
+{
+  "title": "Unicode Script Property",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "script": "script.ttl"
+  }
+}

@@ -1,0 +1,198 @@
+@prefix uax24: <https://hiltonroscoe.com/ns/gufo/uax24#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax24#script-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax24#script> ;
+    dc:title "gUFO-Unicode Script Property examples"@en ;
+    rdfs:comment "Examples for the script module, including one negative situation that the class axioms reject when it is added as a probe. The explicit scripts named here are the comparison table, not the whole catalog."@en .
+
+uax24:annex24 markup:defines uax24:scriptPropertyRules .
+uax24:scriptPropertyRules a uax24:ScriptPropertySpecification ;
+    rdfs:label "script and script-extensions rules"@en .
+
+uax24:scriptProperty a uax24:CharacterProperty ;
+    rdfs:label "Script"@en ;
+    rdfs:comment "The property that assigns one script value to every code point."@en .
+uax24:scriptExtensionsProperty a uax24:CharacterProperty ;
+    rdfs:label "Script_Extensions"@en ;
+    rdfs:comment "The property that assigns one set of script values to every code point."@en .
+
+uax24:common a uax24:ImplicitScriptValue ;
+    rdfs:label "Common"@en ;
+    uax24:longAlias "Common" ;
+    uax24:shortAlias "Zyyy" .
+uax24:inherited a uax24:ImplicitScriptValue ;
+    rdfs:label "Inherited"@en ;
+    uax24:longAlias "Inherited" ;
+    uax24:shortAlias "Zinh" ;
+    uax24:legacyShortAlias "Qaai" .
+uax24:unknown a uax24:ImplicitScriptValue ;
+    rdfs:label "Unknown"@en ;
+    uax24:longAlias "Unknown" ;
+    uax24:shortAlias "Zzzz" .
+
+uax24:latin a uax24:ExplicitScriptValue ;
+    rdfs:label "Latin"@en ;
+    uax24:longAlias "Latin" ;
+    uax24:shortAlias "Latn" .
+uax24:cyrillic a uax24:ExplicitScriptValue ;
+    rdfs:label "Cyrillic"@en ;
+    uax24:longAlias "Cyrillic" ;
+    uax24:shortAlias "Cyrl" .
+uax24:coptic a uax24:ExplicitScriptValue ;
+    rdfs:label "Coptic"@en ;
+    uax24:shortAlias "Copt" .
+uax24:armenian a uax24:ExplicitScriptValue ;
+    rdfs:label "Armenian"@en ;
+    uax24:shortAlias "Armn" .
+uax24:georgian a uax24:ExplicitScriptValue ;
+    rdfs:label "Georgian"@en ;
+    uax24:shortAlias "Geor" .
+uax24:hebrew a uax24:ExplicitScriptValue ;
+    rdfs:label "Hebrew"@en ;
+    uax24:shortAlias "Hebr" .
+uax24:arabic a uax24:ExplicitScriptValue ;
+    rdfs:label "Arabic"@en ;
+    uax24:shortAlias "Arab" .
+uax24:syriac a uax24:ExplicitScriptValue ;
+    rdfs:label "Syriac"@en ;
+    uax24:shortAlias "Syrc" .
+uax24:braille a uax24:ExplicitScriptValue ;
+    rdfs:label "Braille"@en ;
+    uax24:shortAlias "Brai" .
+uax24:han a uax24:ExplicitScriptValue ;
+    rdfs:label "Han"@en ;
+    uax24:longAlias "Han" ;
+    uax24:shortAlias "Hani" .
+uax24:hiragana a uax24:ExplicitScriptValue ;
+    rdfs:label "Hiragana"@en ;
+    uax24:shortAlias "Hira" .
+uax24:katakana a uax24:ExplicitScriptValue ;
+    rdfs:label "Katakana"@en ;
+    uax24:shortAlias "Kana" .
+uax24:hangul a uax24:ExplicitScriptValue ;
+    rdfs:label "Hangul"@en ;
+    uax24:shortAlias "Hang" .
+uax24:bopomofo a uax24:ExplicitScriptValue ;
+    rdfs:label "Bopomofo"@en ;
+    uax24:shortAlias "Bopo" .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        uax24:common uax24:inherited uax24:unknown
+        uax24:latin uax24:cyrillic uax24:coptic uax24:armenian uax24:georgian
+        uax24:hebrew uax24:arabic uax24:syriac uax24:braille uax24:han
+        uax24:hiragana uax24:katakana uax24:hangul uax24:bopomofo
+    ) .
+
+uax24:zyyy a uax24:MatchingShortName ;
+    rdfs:label "Zyyy"@en ;
+    uax24:namesScript uax24:common .
+uax24:zinh a uax24:MatchingShortName ;
+    rdfs:label "Zinh"@en ;
+    uax24:namesScript uax24:inherited .
+uax24:zzzz a uax24:MatchingShortName ;
+    rdfs:label "Zzzz"@en ;
+    uax24:namesScript uax24:unknown .
+uax24:latn a uax24:MatchingShortName ;
+    rdfs:label "Latn"@en ;
+    uax24:namesScript uax24:latin .
+
+uax24:latf a uax24:ScriptVarietyCode ;
+    rdfs:label "Latf"@en ;
+    rdfs:comment "The Fraktur variety of Latin. It is a bibliographic code, not a Unicode script value."@en ;
+    uax24:varietyOf uax24:latin .
+uax24:latg a uax24:ScriptVarietyCode ;
+    rdfs:label "Latg"@en ;
+    rdfs:comment "The Gaelic variety of Latin. It is a bibliographic code, not a Unicode script value."@en ;
+    uax24:varietyOf uax24:latin .
+
+uax24:jpan a uax24:MixedScriptCode ;
+    rdfs:label "Jpan"@en ;
+    rdfs:comment "The mixed-script code for Katakana, Hiragana, and Han. It is not one Script value, and it is not every character of those three scripts."@en ;
+    uax24:denotesScript uax24:katakana , uax24:hiragana , uax24:han .
+uax24:kore a uax24:MixedScriptCode ;
+    rdfs:label "Kore"@en ;
+    uax24:denotesScript uax24:han , uax24:hangul .
+uax24:hanb a uax24:MixedScriptCode ;
+    rdfs:label "Hanb"@en ;
+    uax24:denotesScript uax24:han , uax24:bopomofo .
+uax24:hntl a uax24:MixedScriptCode ;
+    rdfs:label "Hntl"@en ;
+    rdfs:comment "A bibliographic mix of traditional Han and a limited Latin subset. It is not the class of every Han character or every Latin character."@en ;
+    uax24:denotesScript uax24:han , uax24:latin .
+
+uax24:bibliographical a uax24:ScriptClassificationPurpose ; rdfs:label "bibliographical"@en .
+uax24:graphological a uax24:ScriptClassificationPurpose ; rdfs:label "graphological"@en .
+uax24:orthographical a uax24:ScriptClassificationPurpose ; rdfs:label "orthographical"@en .
+uax24:collationGrouping a uax24:ScriptClassificationPurpose ; rdfs:label "collation grouping"@en .
+uax24:scriptRun a uax24:ScriptClassificationPurpose ; rdfs:label "script run"@en .
+
+uax24:borrowedLetterIdentity a uax24:ScriptIdentity ;
+    rdfs:label "borrowed letter is a distinct encoding"@en .
+
+uax24:outOfContextUse a uax24:OutOfContextUse ;
+    rdfs:label "out-of-context use is not a script assignment"@en .
+
+uax24:singleScriptUse a uax24:AssignmentPrinciple ; rdfs:label "single-script use"@en .
+uax24:predominantUse a uax24:AssignmentPrinciple ; rdfs:label "predominant use"@en .
+uax24:inheritedMark a uax24:AssignmentPrinciple ; rdfs:label "inherited mark"@en .
+uax24:otherwiseCommon a uax24:AssignmentPrinciple ; rdfs:label "otherwise Common"@en .
+
+uax24:orthographicName a uax24:ScriptNameSense ; rdfs:label "orthographic name"@en .
+uax24:writingVariety a uax24:ScriptNameSense ; rdfs:label "writing variety"@en .
+uax24:designatorSynonym a uax24:ScriptNameSense ; rdfs:label "designator synonym"@en .
+uax24:longAliasSynonym a uax24:ScriptNameSense ; rdfs:label "long-alias synonym"@en .
+
+uax24:widespreadImplicit a uax24:ScxAssignmentPrinciple ; rdfs:label "widespread implicit value"@en .
+uax24:enumerableScripts a uax24:ScxAssignmentPrinciple ; rdfs:label "enumerable script list"@en .
+uax24:singletonDefault a uax24:ScxAssignmentPrinciple ; rdfs:label "singleton of the script value"@en .
+
+uax24:singleKindScx a uax24:ScxWellFormedness ;
+    rdfs:label "one kind of member in an scx set"@en .
+
+uax24:mathematicalNotation a uax24:NonScriptSubset ;
+    rdfs:label "mathematical notation"@en .
+
+uax24:unknownSingleton a uax24:ImplicitScxSet ;
+    rdfs:label "{Unknown}"@en ;
+    uax24:hasScriptValue uax24:unknown .
+uax24:commonSingleton a uax24:ImplicitScxSet ;
+    rdfs:label "{Common}"@en ;
+    uax24:hasScriptValue uax24:common .
+uax24:latinSingleton a uax24:ExplicitScxSet ;
+    rdfs:label "{Latn}"@en ;
+    uax24:hasScriptValue uax24:latin .
+uax24:hiraKana a uax24:ExplicitScxSet ;
+    rdfs:label "{Hira Kana}"@en ;
+    uax24:hasScriptValue uax24:hiragana , uax24:katakana .
+
+uax24:unassigned a uax24:CodePoint ;
+    rdfs:label "an unassigned code point"@en ;
+    uax24:hasScript uax24:unknown ;
+    uax24:hasScxSet uax24:unknownSingleton .
+
+uax24:space a uax24:CodePoint ;
+    rdfs:label "space"@en ;
+    uax24:hasScript uax24:common ;
+    uax24:hasScxSet uax24:commonSingleton .
+
+uax24:latinSmallA a uax24:CodePoint ;
+    rdfs:label "Latin small letter a"@en ;
+    uax24:hasScript uax24:latin ;
+    uax24:hasScxSet uax24:latinSingleton .
+
+uax24:prolongedSound a uax24:CodePoint ;
+    rdfs:label "katakana-hiragana prolonged sound mark"@en ;
+    rdfs:comment "Shared by Hiragana and Katakana, with Script value Common and an explicit scx set of those two scripts."@en ;
+    uax24:hasScript uax24:common ;
+    uax24:hasScxSet uax24:hiraKana .
+
+uax24:parenthesizedIdeograph a uax24:CompatibilitySymbol , uax24:CodePoint ;
+    rdfs:label "a parenthesized ideograph"@en ;
+    rdfs:comment "Script stays Common. The Han characters in a compatibility decomposition do not replace that value."@en ;
+    uax24:hasScript uax24:common ;
+    uax24:hasScxSet uax24:commonSingleton .

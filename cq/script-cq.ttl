@@ -1,0 +1,113 @@
+@prefix uax24: <https://hiltonroscoe.com/ns/gufo/uax24#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax24#script-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Script Property competency questions"@en ;
+    rdfs:comment "Questions the script-module gate executes. A negative is an inconsistency probe or an asserted owl:disjointWith."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uax24#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/uax24#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax24#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/uax24#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax24#cq-unknown-code-point> a cq:Question ;
+    cq:id "unknown-code-point" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax24: <https://hiltonroscoe.com/ns/gufo/uax24#>
+        ASK { uax24:unassigned a uax24:UnknownCodePoint }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax24#cq-common-is-implicit> a cq:Question ;
+    cq:id "common-is-implicit" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax24: <https://hiltonroscoe.com/ns/gufo/uax24#>
+        ASK { uax24:common a uax24:ImplicitScriptValue }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax24#cq-common-may-have-explicit-set> a cq:Question ;
+    cq:id "common-may-have-explicit-set" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax24: <https://hiltonroscoe.com/ns/gufo/uax24#>
+        ASK {
+            uax24:prolongedSound a uax24:CommonCodePoint .
+            uax24:prolongedSound uax24:hasScxSet ?set .
+            ?set a uax24:ExplicitScxSet .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax24#cq-jpan-mixes-three> a cq:Question ;
+    cq:id "jpan-mixes-three" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 3 ;
+    cq:sparql """
+        PREFIX uax24: <https://hiltonroscoe.com/ns/gufo/uax24#>
+        SELECT ?script WHERE {
+            uax24:jpan a uax24:MixedScriptCode .
+            uax24:jpan uax24:denotesScript ?script .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax24#cq-implicit-explicit-disjoint> a cq:Question ;
+    cq:id "implicit-explicit-disjoint" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uax24:ImplicitScriptValue ;
+    cq:right uax24:ExplicitScriptValue .
+
+<https://hiltonroscoe.com/ns/gufo/uax24#cq-mixed-code-not-a-value> a cq:Question ;
+    cq:id "mixed-code-not-a-value" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uax24:MixedScriptCode ;
+    cq:right uax24:ScriptValue .
+
+<https://hiltonroscoe.com/ns/gufo/uax24#cq-common-is-not-explicit> a cq:Question ;
+    cq:id "common-is-not-explicit" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix uax24: <https://hiltonroscoe.com/ns/gufo/uax24#> .
+        uax24:common a uax24:ExplicitScriptValue .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax24#cq-explicit-script-rejects-unknown-set> a cq:Question ;
+    cq:id "explicit-script-rejects-unknown-set" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix uax24: <https://hiltonroscoe.com/ns/gufo/uax24#> .
+        uax24:hasScript a owl:ObjectProperty .
+        uax24:hasScxSet a owl:ObjectProperty .
+        uax24:latinWithUnknownSet a uax24:CodePoint ;
+            uax24:hasScript uax24:latin ;
+            uax24:hasScxSet uax24:unknownSingleton .
+        """ .

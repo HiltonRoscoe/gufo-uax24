@@ -1,0 +1,453 @@
+@prefix uax24: <https://hiltonroscoe.com/ns/gufo/uax24#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom. The spine comment and docs/clause-map.md
+# hold the same rows.
+# gUFO and markup are imported through the spine.
+# ISO 15924:2004 is T4. ScriptCode is this annex's account of the four-letter
+# codes the Script property uses. It is not an import of an ISO ontology.
+# The Unicode Standard and UAX #44 are T4. No block, general category, or
+# character-database class is declared.
+# UTS #10 and UTS #18 are T2, recorded in ontology/references.ttl.
+# This module does not import those ontologies and does not subclass their classes.
+# No owner axiom of markup:FormalLanguage is false of ScriptPropertySpecification.
+# No owner axiom of markup:Constraint is false of the constraint classes.
+# Every class is an abstract individual. Stereotype: gufo:AbstractIndividualType.
+<https://hiltonroscoe.com/ns/gufo/uax24#script> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax24#> ;
+    dc:title "gUFO-Unicode Script Property"@en ;
+    rdfs:comment "Script and Script_Extensions, and the annex's account of ISO 15924 codes. The explicit catalog is open."@en .
+
+uax24:hasScript a owl:ObjectProperty ;
+    rdfs:label "has script"@en ;
+    rdfs:comment "Relates a code point to its one Script property value."@en ;
+    rdfs:domain uax24:CodePoint ;
+    rdfs:range uax24:ScriptValue .
+
+uax24:hasScxSet a owl:ObjectProperty ;
+    rdfs:label "has scx set"@en ;
+    rdfs:comment "Relates a code point to its one Script_Extensions set."@en ;
+    rdfs:domain uax24:CodePoint ;
+    rdfs:range uax24:ScriptExtensionSet .
+
+uax24:hasScriptValue a owl:ObjectProperty ;
+    rdfs:label "has script value"@en ;
+    rdfs:comment "Relates an scx set to a Script property value that is a member. Membership is a set: a repeated name is the same member."@en ;
+    rdfs:domain uax24:ScriptExtensionSet ;
+    rdfs:range uax24:ScriptValue .
+
+uax24:namesScript a owl:ObjectProperty ;
+    rdfs:label "names script"@en ;
+    rdfs:comment "Relates a four-letter code that is a short name to the one Script property value it names."@en ;
+    rdfs:domain uax24:MatchingShortName ;
+    rdfs:range uax24:ScriptValue .
+
+uax24:varietyOf a owl:ObjectProperty ;
+    rdfs:label "variety of"@en ;
+    rdfs:comment "Relates an ISO 15924 variety code to the Unicode script it varieties. The variety is not itself a Script property value."@en ;
+    rdfs:domain uax24:ScriptVarietyCode ;
+    rdfs:range uax24:ExplicitScriptValue .
+
+uax24:denotesScript a owl:ObjectProperty ;
+    rdfs:label "denotes script"@en ;
+    rdfs:comment "Relates a mixed-script code to one Unicode script in the mix. The code is not one Script property value, and it is not the class of every character of those scripts."@en ;
+    rdfs:domain uax24:MixedScriptCode ;
+    rdfs:range uax24:ExplicitScriptValue .
+
+uax24:longAlias a owl:DatatypeProperty ;
+    rdfs:label "long alias"@en ;
+    rdfs:comment "The long Script property value alias, used as an identifier."@en ;
+    rdfs:domain uax24:ScriptValue ;
+    rdfs:range xsd:string .
+
+uax24:shortAlias a owl:DatatypeProperty ;
+    rdfs:label "short alias"@en ;
+    rdfs:comment "The preferred short Script property value alias. Where feasible it matches an ISO 15924 code."@en ;
+    rdfs:domain uax24:ScriptValue ;
+    rdfs:range xsd:string .
+
+uax24:legacyShortAlias a owl:DatatypeProperty ;
+    rdfs:label "legacy short alias"@en ;
+    rdfs:comment "A retired short alias kept so older data still names the same value. Qaai remains a legacy alias of Inherited."@en ;
+    rdfs:domain uax24:ScriptValue ;
+    rdfs:range xsd:string .
+
+uax24:ScriptPropertySpecification a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "script property specification"@en ;
+    rdfs:comment "The rule-set this annex states for the Script and Script_Extensions properties. No owner axiom of markup:FormalLanguage is false of this class."@en ;
+    cov:clauseNumber "1.5" .
+
+uax24:Script a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "script"@en ;
+    rdfs:comment "A collection of letters and other written signs that share a graphological history and are used, in full or as a subset, by a writing system. An implicit Script property value is not a script."@en ;
+    owl:disjointWith uax24:ImplicitScriptValue ;
+    cov:clauseNumber "1" .
+
+uax24:ScriptValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "script value"@en ;
+    rdfs:comment "One value of the Script property. The property is an enumerated catalog: every code point has one value, and the value is either an explicit script or one of the three implicit values. The explicit catalog grows; it is not a closed enumeration."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:unionOf ( uax24:ImplicitScriptValue uax24:ExplicitScriptValue )
+    ] ;
+    cov:clauseNumber "2.1" .
+
+uax24:ImplicitScriptValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax24:ScriptValue ;
+    rdfs:label "implicit script value"@en ;
+    rdfs:comment "Common, Inherited, or Unknown. These three values do not name one script."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax24:common uax24:inherited uax24:unknown )
+    ] ;
+    owl:disjointWith uax24:ExplicitScriptValue .
+
+uax24:ExplicitScriptValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax24:ScriptValue , uax24:Script ;
+    rdfs:label "explicit script value"@en ;
+    rdfs:comment "A Script property value that names one script. New scripts add new values. The individuals in the example module are the scripts named in the annex's comparison table, not the whole catalog."@en .
+
+uax24:CharacterProperty a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "character property"@en ;
+    rdfs:comment "One of the two properties this annex specifies. The property is not itself a property value."@en ;
+    owl:disjointWith uax24:ScriptValue ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax24:scriptProperty uax24:scriptExtensionsProperty )
+    ] ;
+    cov:clauseNumber "1.5" .
+
+uax24:ScriptClassificationPurpose a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "script classification purpose"@en ;
+    rdfs:comment "A purpose for classifying text by script, at document, character, or run granularity. A bibliographic variety is not thereby a Unicode script value."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            uax24:bibliographical
+            uax24:graphological
+            uax24:orthographical
+            uax24:collationGrouping
+            uax24:scriptRun
+        )
+    ] ;
+    cov:clauseNumber "1.1" .
+
+uax24:ScriptIdentity a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "script identity"@en ;
+    rdfs:comment "The encoding decision that a letter borrowed into another script is a distinct character of the borrowing script, while punctuation may be shared. No owner axiom of markup:Constraint is false of this class."@en ;
+    cov:clauseNumber "1.2" .
+
+uax24:OutOfContextUse a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "out-of-context use"@en ;
+    rdfs:comment "A specialized use, such as mathematics or pedagogy, that the Script and Script_Extensions assignments do not record. The use is not a change of script value."@en ;
+    owl:disjointWith uax24:AssignmentPrinciple ;
+    cov:clauseNumber "1.6" .
+
+uax24:AssignmentPrinciple a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "script assignment principle"@en ;
+    rdfs:comment "One of the four principles that choose the Script value of a character. The general-category test inside the Inherited principle reads the character database, which is cited and not imported, so no general-category class is declared. No owner axiom of markup:Constraint is false of this class."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            uax24:singleScriptUse
+            uax24:predominantUse
+            uax24:inheritedMark
+            uax24:otherwiseCommon
+        )
+    ] ;
+    cov:clauseNumber "2.3" .
+
+uax24:ScriptCode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "script code"@en ;
+    rdfs:comment "A four-letter code from the ISO 15924 registry as this annex uses it. The code is not a Script property value. The alphabetical registry grows, so this class is not a closed enumeration of every row."@en ;
+    owl:disjointWith uax24:ScriptValue ;
+    cov:clauseNumber "2.2" .
+
+uax24:MatchingShortName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax24:ScriptCode ;
+    rdfs:label "matching short name"@en ;
+    rdfs:comment "A four-letter code that is the preferred short name of one Script property value."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax24:namesScript ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax24:ScriptValue
+    ] ;
+    owl:disjointWith uax24:ScriptVarietyCode , uax24:MixedScriptCode .
+
+uax24:ScriptVarietyCode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax24:ScriptCode ;
+    rdfs:label "script variety code"@en ;
+    rdfs:comment "An ISO 15924 code for a bibliographic variety, such as Fraktur or Gaelic, that the Unicode Standard does not treat as its own script."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax24:varietyOf ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax24:ExplicitScriptValue
+    ] ;
+    owl:disjointWith uax24:Script , uax24:MixedScriptCode .
+
+uax24:MixedScriptCode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax24:ScriptCode ;
+    rdfs:label "mixed-script code"@en ;
+    rdfs:comment "An ISO 15924 code that names a mix of scripts, such as the Japanese writing system. It is not one Script property value, and it is not the set of every character whose Script value is one of the named scripts."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax24:denotesScript ;
+        owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+        owl:onClass uax24:ExplicitScriptValue
+    ] ;
+    owl:disjointWith uax24:ScriptValue .
+
+uax24:ScriptPropertyAlias a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "script property alias"@en ;
+    rdfs:comment "The long name and the preferred short name of a Script property value. They are the identifiers used for that value. Loose matching of case, spaces, hyphens, and underscores is a character-string comparison defined in UAX #44, which is cited and not imported."@en ;
+    cov:clauseNumber "2.5" .
+
+uax24:ScriptNameSense a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "script name sense"@en ;
+    rdfs:comment "One informal sense of the withdrawn term script name. None of these senses is a Script property value. The formal terms are script value and script designator."@en ;
+    owl:disjointWith uax24:ScriptValue ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            uax24:orthographicName
+            uax24:writingVariety
+            uax24:designatorSynonym
+            uax24:longAliasSynonym
+        )
+    ] ;
+    cov:clauseNumber "2.6" .
+
+uax24:ScriptDesignator a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "script designator"@en ;
+    rdfs:comment "The script prefix of a character name or a block name. It is not the Script property value, even when the strings correspond. The inventory of names is the character database, which is cited and not imported."@en ;
+    owl:disjointWith uax24:ScriptValue , uax24:ScriptNameSense ;
+    cov:clauseNumber "2.6" .
+
+uax24:CompatibilitySymbol a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax24:CodePoint ;
+    rdfs:label "compatibility symbol"@en ;
+    rdfs:comment "An East Asian compatibility symbol whose Script value stays Common even when a compatibility decomposition contains characters of another script. The script of the symbol is not the script of that decomposition."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax24:hasScript ;
+        owl:hasValue uax24:common
+    ] ;
+    cov:clauseNumber "2.7" .
+
+uax24:ScriptExtensionSet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "script extension set"@en ;
+    rdfs:comment "The one non-empty Script_Extensions set of a code point. The set is either a single implicit value or one or more explicit values, and not both."@en ;
+    owl:disjointUnionOf ( uax24:ImplicitScxSet uax24:ExplicitScxSet ) ;
+    cov:clauseNumber "3" .
+
+uax24:ImplicitScxSet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax24:ScriptExtensionSet , gufo:AbstractIndividual ;
+    rdfs:label "implicit scx set"@en ;
+    rdfs:comment "An scx set whose only member is one implicit Script value."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax24:hasScriptValue ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax24:ImplicitScriptValue
+    ] , [
+        a owl:Restriction ;
+        owl:onProperty uax24:hasScriptValue ;
+        owl:allValuesFrom uax24:ImplicitScriptValue
+    ] .
+
+uax24:ExplicitScxSet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax24:ScriptExtensionSet , gufo:AbstractIndividual ;
+    rdfs:label "explicit scx set"@en ;
+    rdfs:comment "An scx set whose members are explicit Script values. It contains no implicit value."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax24:hasScriptValue ;
+        owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax24:ExplicitScriptValue
+    ] , [
+        a owl:Restriction ;
+        owl:onProperty uax24:hasScriptValue ;
+        owl:allValuesFrom uax24:ExplicitScriptValue
+    ] ;
+    cov:clauseNumber "5.3" .
+
+uax24:ScxWellFormedness a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "scx well-formedness"@en ;
+    rdfs:comment "The structural rules for an scx set: exactly one set, no empty set, no mix of implicit and explicit values, and a singleton implicit value only when it is the code point's own implicit script. When the Script value is explicit, the scx set is an explicit set. Which explicit member equals that Script value, for an open catalog, is checked by the shape uax24:ExplicitValueInScxShape. No owner axiom of markup:Constraint is false of this class."@en ;
+    cov:clauseNumber "3.1" .
+
+uax24:ScxAssignmentPrinciple a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "scx assignment principle"@en ;
+    rdfs:comment "One of the three principles that choose a Script_Extensions set. A widespread implicit value stays a singleton of that value. A small enumerable mix becomes an explicit set. Otherwise the set is the singleton of the Script value."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax24:widespreadImplicit uax24:enumerableScripts uax24:singletonDefault )
+    ] ;
+    cov:clauseNumber "3.2" .
+
+uax24:CodePoint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "code point"@en ;
+    rdfs:comment "A code point as the bearer of one Script value and one scx set. The character repertoire, blocks, and general categories stay in the cited character database."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax24:hasScript ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax24:ScriptValue
+    ] , [
+        a owl:Restriction ;
+        owl:onProperty uax24:hasScxSet ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax24:ScriptExtensionSet
+    ] .
+
+uax24:UnknownCodePoint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax24:CodePoint ;
+    rdfs:label "unknown code point"@en ;
+    rdfs:comment "A code point whose Script value is Unknown: unassigned, private-use, noncharacter, or surrogate. Its scx set is the singleton of Unknown."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            uax24:CodePoint
+            [ a owl:Restriction ;
+              owl:onProperty uax24:hasScript ;
+              owl:hasValue uax24:unknown ]
+        )
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax24:hasScxSet ;
+        owl:allValuesFrom [
+            a owl:Class ;
+            owl:intersectionOf (
+                uax24:ImplicitScxSet
+                [ a owl:Restriction ;
+                  owl:onProperty uax24:hasScriptValue ;
+                  owl:hasValue uax24:unknown ]
+            )
+        ]
+    ] .
+
+uax24:CommonCodePoint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax24:CodePoint ;
+    rdfs:label "common code point"@en ;
+    rdfs:comment "A code point whose Script value is Common. Its scx set is either the singleton of Common or an explicit set."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            uax24:CodePoint
+            [ a owl:Restriction ;
+              owl:onProperty uax24:hasScript ;
+              owl:hasValue uax24:common ]
+        )
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax24:hasScxSet ;
+        owl:allValuesFrom [
+            a owl:Class ;
+            owl:unionOf (
+                uax24:ExplicitScxSet
+                [ a owl:Class ;
+                  owl:intersectionOf (
+                      uax24:ImplicitScxSet
+                      [ a owl:Restriction ;
+                        owl:onProperty uax24:hasScriptValue ;
+                        owl:hasValue uax24:common ]
+                  )
+                ]
+            )
+        ]
+    ] .
+
+uax24:InheritedCodePoint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax24:CodePoint ;
+    rdfs:label "inherited code point"@en ;
+    rdfs:comment "A code point whose Script value is Inherited. Its scx set is either the singleton of Inherited or an explicit set."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            uax24:CodePoint
+            [ a owl:Restriction ;
+              owl:onProperty uax24:hasScript ;
+              owl:hasValue uax24:inherited ]
+        )
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax24:hasScxSet ;
+        owl:allValuesFrom [
+            a owl:Class ;
+            owl:unionOf (
+                uax24:ExplicitScxSet
+                [ a owl:Class ;
+                  owl:intersectionOf (
+                      uax24:ImplicitScxSet
+                      [ a owl:Restriction ;
+                        owl:onProperty uax24:hasScriptValue ;
+                        owl:hasValue uax24:inherited ]
+                  )
+                ]
+            )
+        ]
+    ] .
+
+uax24:ExplicitScriptCodePoint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax24:CodePoint ;
+    rdfs:label "explicit-script code point"@en ;
+    rdfs:comment "A code point whose Script value names one script. Its scx set is an explicit set. The shape uax24:ExplicitValueInScxShape requires that Script value to be a member."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            uax24:CodePoint
+            [ a owl:Restriction ;
+              owl:onProperty uax24:hasScript ;
+              owl:someValuesFrom uax24:ExplicitScriptValue ]
+        )
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax24:hasScxSet ;
+        owl:allValuesFrom uax24:ExplicitScxSet
+    ] .
+
+uax24:UnlistedCodePoint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax24:CodePoint ;
+    rdfs:label "unlisted code point"@en ;
+    rdfs:comment "A code point that Scripts.txt does not list. Its Script value is Unknown."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax24:hasScript ;
+        owl:hasValue uax24:unknown
+    ] ;
+    cov:clauseNumber "2.1" .
+
+uax24:NonScriptSubset a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "non-script subset"@en ;
+    rdfs:comment "A useful subset of characters, such as mathematical notation, that the Script partition does not single out. It is not a script."@en ;
+    owl:disjointWith uax24:Script ;
+    cov:clauseNumber "5.6" .

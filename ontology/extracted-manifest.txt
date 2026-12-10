@@ -1,0 +1,49 @@
+FILE references/iso15924-codes.html
+SECTIONS
+codes-for-the-representation-of-names-of-scripts-codes-pour-la-repr-sentation-des-noms-d-critures		Codes for the representation of names of scripts  Codes pour la représentation des noms d’écritures
+table-1-alphabetical-list-of-four-letter-script-codes-liste-alphab-tique-des-codets-d-criture-quatre-lettres	codes-for-the-representation-of-names-of-scripts-codes-pour-la-repr-sentation-des-noms-d-critures	Table 1  Alphabetical list of four-letter script codes  Liste alphabétique des codets d’écriture à quatre lettres
+PRODUCTIONS
+PROVISIONS
+FILE references/tr24-41.html
+SECTIONS
+unicode-standard-annex-24		Unicode® Standard Annex #24
+unicode-script-property		Unicode Script Property
+summary	unicode-script-property	Summary
+status	unicode-script-property	Status
+contents	unicode-script-property	Contents
+1-introduction	unicode-script-property	1  Introduction 
+1-1-examples-of-script-classification	1-introduction	1.1  Examples of Script Classification 
+1-2-script-identity-and-unicode	1-introduction	1.2  Script Identity and Unicode 
+1-3-scripts-and-blocks	1-introduction	1.3  Scripts and Blocks 
+1-4-script-classification-in-text-processing	1-introduction	1.4  Script Classification in Text Processing 
+1-5-classification-of-text-by-script-property	1-introduction	1.5  Classification of Text by Script Property 
+1-6-usage-not-reflected-in-the-script-property	1-introduction	1.6  Usage Not Reflected in the Script Property 
+2-the-script-property	unicode-script-property	2  The Script Property 
+2-1-script-property-values	2-the-script-property	2.1    Script Property Values 
+2-2-relation-to-iso-15924-codes	2-the-script-property	2.2  Relation to ISO 15924 Codes 
+2-3-initial-assignment-of-script-property-values	2-the-script-property	2.3    Initial Assignment of Script Property Values 
+2-4-script-designators-in-character-and-block-names	2-the-script-property	2.4  Script   Designators in Character and Block Names 
+2-5-script-property-value-aliases	2-the-script-property	2.5  Script Property Value Aliases 
+2-6-script-names	2-the-script-property	2.6  Script Names 
+2-7-script-anomalies	2-the-script-property	2.7  Script Anomalies 
+3-the-script-extensions-property	unicode-script-property	3    The Script_Extensions Property 
+3-1-script-extensions-property-values	3-the-script-extensions-property	3.1  Script_Extensions Property Values 
+3-2-initial-assignment-of-script-extensions-property-values	3-the-script-extensions-property	3.2  Initial Assignment of      Script_Extensions Property Values 
+4-data-files	unicode-script-property	4  Data Files 
+4-1-scripts-txt	4-data-files	4.1  Scripts.txt 
+4-2-scriptextensions-txt	4-data-files	4.2  ScriptExtensions.txt 
+4-3-propertyvaluealiases-txt	4-data-files	4.3  PropertyValueAliases.txt 
+5-implementation-notes	unicode-script-property	5    Implementation Notes 
+5-1-handling-characters-with-the-common-script-property	5-implementation-notes	5.1  Handling Characters with the Common Script Property 
+5-2-handling-combining-marks	5-implementation-notes	5.2  Handling Combining Marks 
+5-3-multiple-script-values	5-implementation-notes	5.3  Multiple Script Values 
+5-4-using-script-property-values-in-regular-expressions	5-implementation-notes	5.4  Using Script    Property Values in Regular Expressions 
+5-5-use-of-the-script-property-in-rendering-systems	5-implementation-notes	5.5  Use of the Script Property      in Rendering Systems 
+5-6-limitations	5-implementation-notes	5.6  Limitations 
+5-7-spoofing	5-implementation-notes	5.7  Spoofing 
+acknowledgements	unicode-script-property	 Acknowledgements 
+references	unicode-script-property	 References  
+modifications	unicode-script-property	 Modifications 
+revision-41-kw	modifications	Revision 41 [KW]
+PRODUCTIONS
+PROVISIONS
